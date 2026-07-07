@@ -38,6 +38,16 @@
 const PMG_DEVLOG = [
 
   {
+    slug: "2026-07-not-a-morality-meter",
+    title: "Devlog 002 — Not a Morality Meter",
+    date: "2026-07-07",
+    summary:
+      "A design session about spreading a planet-scale war across dozens of quests ended up clarifying what karma in these games is actually for, and why it's a rule shared across both games we're building.",
+    cover: "assets/devlog/002-not-a-morality-meter.jpg",
+    tags: ["Design", "Narrative"],
+  },
+
+  {
     slug: "2026-07-settlements-take-shape",
     title: "Devlog 001 — Settlements Take Shape",
     date: "2026-07-06",
