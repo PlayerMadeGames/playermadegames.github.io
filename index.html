@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Player Made Games — Worlds that push back</title>
+  <meta name="description" content="Player Made Games is an independent studio building systems-driven worlds. Flagship title: Ashes of Eden. Open-source Unity tools under the PMG namespace." />
+  <meta name="theme-color" content="#0b0c0e" />
+
+  <!-- Open Graph — absolute URLs, site lives at playermadegames.github.io -->
+  <link rel="canonical" href="https://playermadegames.github.io/" />
+  <meta property="og:title" content="Player Made Games" />
+  <meta property="og:description" content="Eden is on fire. What are you gonna do about it? — Ashes of Eden, coming soon. Join the playtest on Discord." />
+  <meta property="og:image" content="https://playermadegames.github.io/assets/aoe-hero-orbit-night.jpg" />
+  <meta property="og:url" content="https://playermadegames.github.io/" />
+  <meta property="og:type" content="website" />
+
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ═══ ICON SPRITE (simple-icons marks; reference with <use href="#icon-…"/>) ═══ -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="icon-discord" viewBox="0 0 24 24"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></symbol>
+    <symbol id="icon-steam" viewBox="0 0 24 24"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></symbol>
+  </svg>
+
+  <!-- ═══ NAV ═══ -->
+  <header class="nav">
+    <div class="wrap nav__inner">
+      <a class="nav__brand" href="#top" aria-label="Player Made Games — home">
+        <img src="assets/pmg-logo-white.png" alt="PMG mark" />
+        <span class="nav__wordmark">Player Made Games</span>
+      </a>
+      <button class="nav__toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <ul class="nav__links" id="nav-links">
+        <li><a href="#ashes">Ashes of Eden</a></li>
+        <li><a href="devlog/">Devlog</a></li>
+        <li><a href="#opensource">Open Source</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="press/">Press</a></li>
+        <li>
+          <a class="btn btn--ember btn--nav" href="https://discord.gg/cvkW4R4UAB" target="_blank" rel="noopener">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><use href="#icon-discord"/></svg>
+            Join the Playtest
+          </a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ═══ HERO ═══ -->
+    <section class="hero">
+      <div class="hero__bg" aria-hidden="true">
+        <img src="assets/aoe-hero-orbit-night.jpg" alt="" />
+      </div>
+      <div class="wrap hero__content">
+        <p class="hero__eyebrow">Player Made Games</p>
+        <h1>Worlds that <em>push&nbsp;back.</em></h1>
+        <p class="hero__sub">
+          An independent studio building systems-driven games — and
+          open-sourcing the tools that hold them up.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--ember" href="#ashes">See Ashes of Eden</a>
+          <a class="btn btn--ghost" href="#playtest">Join the playtest</a>
+        </div>
+      </div>
+      <p class="hero__credit">In-engine capture · pre-alpha</p>
+    </section>
+
+    <!-- Telemetry strip: true build facts -->
+    <div class="telemetry" aria-label="Project status">
+      <div class="wrap telemetry__row">
+        <div class="telemetry__cell">Status <b>Pre-alpha</b></div>
+        <div class="telemetry__cell">Renderer <b>Unity 6 · Vulkan</b></div>
+        <div class="telemetry__cell">World <b>Fully spherical</b></div>
+        <div class="telemetry__cell">Playtest <b>Open · keys in Discord</b></div>
+      </div>
+    </div>
+
+    <!-- ═══ FLAGSHIP: ASHES OF EDEN ═══ -->
+    <section class="flagship" id="ashes">
+      <div class="wrap">
+        <div class="flagship__head" data-reveal>
+          <div>
+            <p class="eyebrow">Flagship title · Coming soon</p>
+            <h2 class="section-title">Ashes of Eden</h2>
+            <p class="lede">
+              A systems-driven survival game set on a fully spherical planet.
+              Karma isn't a morality meter — it's <strong>ecological
+              consent</strong>. The world tracks what you take, where you take
+              it from, and how it answers. Two factions — the nature-aligned
+              Ninshu and the industrial Gunners — fight over a planet that is
+              itself a participant in the war.
+            </p>
+            <div class="chips">
+              <span class="chip">Survival</span>
+              <span class="chip">Open world</span>
+              <span class="chip">Singleplayer-first</span>
+              <span class="chip">PC · Steam</span>
+            </div>
+          </div>
+          <p class="flagship__pitch">
+            "Eden is on fire.<br />What are you gonna do about it?"
+          </p>
+        </div>
+
+        <div class="features" data-reveal>
+          <article class="feature">
+            <span class="feature__key">World</span>
+            <h3>A truly spherical planet</h3>
+            <p>
+              No skybox tricks, no edge-of-map fog. The world is one continuous
+              sphere you can walk, sail, or watch from orbit — and pre-alpha
+              builds already run it at 400+&nbsp;FPS.
+            </p>
+          </article>
+          <article class="feature">
+            <span class="feature__key">Systems</span>
+            <h3>Karma as ecological consent</h3>
+            <p>
+              Not good-vs-evil points. Harvesting, hunting, and building all
+              feed a living ledger, and the ecosystem responds — to you, your
+              faction, and everyone after you.
+            </p>
+          </article>
+          <article class="feature">
+            <span class="feature__key">Endings</span>
+            <h3>The finale is computed, not chosen</h3>
+            <p>
+              There's no ending-select screen. How it all resolves emerges from
+              the accumulated state of the world you helped create — or
+              destroy.
+            </p>
+          </article>
+        </div>
+
+        <div class="gallery" data-reveal>
+          <figure class="wide">
+            <img src="assets/aoe-orbit-day.jpg" alt="The full planet seen from orbit on the day side, in-engine" loading="lazy" />
+            <figcaption>The full planet from orbit, dayside — in-engine</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/aoe-landscape.jpg" alt="Open terrain at ground level" loading="lazy" />
+            <figcaption>Open terrain, ground level</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/aoe-sea-curvature.jpg" alt="Planetary curvature visible on the open sea" loading="lazy" />
+            <figcaption>Planetary curvature at sea level</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/aoe-lake-crosssection.jpg" alt="Cross-section view of a lake showing above and below the waterline" loading="lazy" />
+            <figcaption>Above and below the waterline, one frame</figcaption>
+          </figure>
+          <figure class="wide">
+            <img src="assets/aoe-lightning.gif" alt="Animated capture of lightning strikes during a storm" loading="lazy" />
+            <figcaption>Lightning storm — real-time capture</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/aoe-clouds-above.jpg" alt="Above the volumetric cloud layer with lightning in the distance" loading="lazy" />
+            <figcaption>Above the cloud layer, storm on the horizon</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/aoe-settlement-picnic.jpg" alt="Food laid out on a broken picnic table in a settlement" loading="lazy" />
+            <figcaption>Settlement detail — pre-alpha</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/aoe-settlement-window-gate.jpg" alt="View from inside a settlement house toward the main gate" loading="lazy" />
+            <figcaption>Inside a settlement home, looking to the gate</figcaption>
+          </figure>
+        </div>
+
+        <div class="flagship__outro" data-reveal>
+          <p class="pullquote">
+            What happens when our home planet decides to
+            <span>evict us as a species?</span>
+          </p>
+          <!-- Steam page is private during pre-release. When it goes public, see COOKBOOK.md → "Swap the playtest CTA to Steam". -->
+          <a class="btn btn--ember" href="https://discord.gg/cvkW4R4UAB" target="_blank" rel="noopener">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><use href="#icon-discord"/></svg>
+            Join the Playtest
+          </a>
+          <p class="cta-fineprint">Free Steam key · redeems straight into your library · access through early access or launch</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ PLAYTEST ═══ -->
+    <section class="playtest" id="playtest">
+      <div class="wrap">
+        <div class="playtest__head" data-reveal>
+          <p class="eyebrow">Playtest · Open now</p>
+          <h2 class="section-title">Play it before the world does.</h2>
+          <p class="lede">
+            Ashes of Eden is in active pre-alpha, and the playtest runs through
+            our Discord. No forms, no waitlist theater — join, raise your hand,
+            and get a key.
+          </p>
+        </div>
+
+        <ol class="playtest__steps" data-reveal>
+          <li class="step">
+            <span class="step__num">01</span>
+            <h3>Join the Discord</h3>
+            <p>One click. That's where builds, progress reports, and playtest coordination live.</p>
+          </li>
+          <li class="step">
+            <span class="step__num">02</span>
+            <h3>Raise your hand</h3>
+            <p>Say you want in. Tell us what you play on if you feel like it — it helps us test wider.</p>
+          </li>
+          <li class="step">
+            <span class="step__num">03</span>
+            <h3>Redeem your key</h3>
+            <p>You get a <strong>free Steam key</strong> that drops Ashes of Eden straight into your Steam library.</p>
+          </li>
+        </ol>
+
+        <div class="playtest__terms" data-reveal>
+          <div class="playtest__facts">
+            <span class="chip">Free Steam key</span>
+            <span class="chip">Redeems into your library</span>
+            <span class="chip">Access until early access or launch</span>
+            <span class="chip">PC only, for now</span>
+          </div>
+          <a class="btn btn--ember" href="https://discord.gg/cvkW4R4UAB" target="_blank" rel="noopener">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><use href="#icon-discord"/></svg>
+            Join the Playtest
+          </a>
+          <p class="cta-fineprint">
+            Keys stay valid until the first official release — early access or
+            full launch, whichever comes first. The Steam page is private while
+            we're pre-release, so Discord is the only door in.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ DEVLOG TEASER (auto-populates from js/devlog.js — never edit by hand) ═══ -->
+    <section class="devlog-strip" id="devlog">
+      <div class="wrap">
+        <div class="devlog-strip__head" data-reveal>
+          <div>
+            <p class="eyebrow">Devlog</p>
+            <h2 class="section-title">Progress reports from the build.</h2>
+          </div>
+          <a class="devlog-strip__all" href="devlog/">All reports →</a>
+        </div>
+        <div class="devlog-cards" data-devlog="strip" data-root="">
+          <noscript>
+            <p class="repo-grid__empty">
+              JavaScript is off — browse the reports directly at
+              <a href="devlog/">the devlog archive</a>.
+            </p>
+          </noscript>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ OPEN SOURCE ═══ -->
+    <section class="oss" id="opensource">
+      <div class="wrap">
+        <div class="oss__head" data-reveal>
+          <div>
+            <p class="eyebrow">Open source</p>
+            <h2 class="section-title">Tools we ship while we build.</h2>
+            <p class="lede">
+              Infrastructure built for Ashes of Eden, released under the PMG
+              namespace for anyone making games in Unity. MIT-licensed,
+              UPM-ready, documented.
+            </p>
+          </div>
+          <span class="oss__ns">com.pmg.*</span>
+        </div>
+
+        <div class="repo-grid" id="repo-grid">
+          <noscript>
+            <p class="repo-grid__empty">
+              JavaScript is off — browse the repositories directly at
+              <a href="https://github.com/16Byte">github.com/16Byte</a>.
+            </p>
+          </noscript>
+        </div>
+
+        <p class="oss__bench" data-reveal>
+          // On the bench: scene-event relays, a generic manager framework, and
+          a save system. They land here once they're hardened.
+        </p>
+      </div>
+    </section>
+
+    <!-- ═══ ABOUT ═══ -->
+    <section class="about" id="about">
+      <div class="wrap about__grid">
+        <div data-reveal>
+          <p class="eyebrow">The studio</p>
+          <h2 class="section-title">A studio of one.<br />By design, for now.</h2>
+        </div>
+        <div class="about__copy" data-reveal>
+          <p>
+            Player Made Games is currently a <strong>solo venture</strong> —
+            one engineer designing, building, and shipping everything on this
+            page. That's a deliberate constraint: it forces systems that hold
+            up without a team to babysit them, and tools good enough to hand to
+            a stranger.
+          </p>
+          <p>
+            It won't stay that way. As Ashes of Eden and the PMG toolchain
+            mature, the plan is to <strong>bring people onto the
+            project</strong> — when there's something real to build on, not
+            before. If the work here resonates, the door isn't closed. It just
+            isn't open yet.
+          </p>
+          <ul class="principles">
+            <li><b>Ship tools, not promises</b><span>Everything claimed here is captured in-engine or published on GitHub.</span></li>
+            <li><b>Engineering is design</b><span>Frame rate, memory, and save integrity are player experience too.</span></li>
+            <li><b>Players first</b><span>It's in the name. Made by a player, for players.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ CAREERS ═══ -->
+    <section class="careers" id="careers">
+      <div class="wrap">
+        <div data-reveal>
+          <p class="eyebrow">Careers</p>
+          <h2 class="section-title">The board is empty. That's the point — for now.</h2>
+        </div>
+        <div class="careers__board" data-reveal>
+          <div class="job-card">
+            <h3>Roles open as the studio grows</h3>
+            <span class="badge">Coming soon</span>
+            <p>
+              Nothing is posted yet — getting there is the milestone. When
+              Ashes of Eden and the toolchain are ready to carry a team, this
+              is where the listings will land.
+            </p>
+          </div>
+          <p class="careers__hint">
+            Want a head start? Star the
+            <a href="https://github.com/16Byte" target="_blank" rel="noopener">repos</a>,
+            break the tools, file good issues.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <div class="footer__brand">
+        <img src="assets/pmg-logo-white.png" alt="PMG mark" />
+        <span>Player Made Games</span>
+      </div>
+      <ul class="footer__links">
+        <li><a href="https://github.com/16Byte" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://discord.gg/cvkW4R4UAB" target="_blank" rel="noopener">Discord</a></li>
+        <li><a href="devlog/">Devlog</a></li>
+        <li><a href="press/">Press</a></li>
+        <li><a href="#top">Back to top</a></li>
+      </ul>
+      <p class="footer__legal">© <span id="year">2026</span> Player Made Games. In-engine captures from a pre-alpha build — everything is subject to change, and probably will.</p>
+    </div>
+  </footer>
+
+  <!-- ═══ LIGHTBOX ═══ -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Screenshot viewer">
+    <button class="lightbox__close" aria-label="Close">✕</button>
+    <button class="lightbox__prev" aria-label="Previous screenshot">←</button>
+    <img class="lightbox__img" src="" alt="" />
+    <p class="lightbox__caption"></p>
+    <button class="lightbox__next" aria-label="Next screenshot">→</button>
+  </div>
+
+  <script src="js/repos.js"></script>
+  <script src="js/devlog.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

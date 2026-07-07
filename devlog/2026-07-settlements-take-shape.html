@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Devlog 001 — Settlements Take Shape — PMG Devlog</title>
+  <meta name="description" content="Teaching the planet where not to grow: exclusion zones keep the wilderness out of the settlements. Plus, the playtest is open." />
+  <meta name="theme-color" content="#0b0c0e" />
+
+  <link rel="canonical" href="https://playermadegames.github.io/devlog/2026-07-settlements-take-shape.html" />
+  <meta property="og:title" content="Devlog 001 — Settlements Take Shape" />
+  <meta property="og:description" content="Teaching the planet where not to grow: exclusion zones keep the wilderness out of the settlements. Plus, the playtest is open." />
+  <meta property="og:image" content="https://playermadegames.github.io/assets/devlog/001-settlements.jpg" />
+  <meta property="og:url" content="https://playermadegames.github.io/devlog/2026-07-settlements-take-shape.html" />
+  <meta property="og:type" content="article" />
+
+  <link rel="icon" type="image/png" href="../assets/favicon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+  <!-- ═══ NAV ═══ -->
+  <header class="nav">
+    <div class="wrap nav__inner">
+      <a class="nav__brand" href="../index.html" aria-label="Player Made Games — home">
+        <img src="../assets/pmg-logo-white.png" alt="PMG mark" />
+        <span class="nav__wordmark">Player Made Games</span>
+      </a>
+      <button class="nav__toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <ul class="nav__links" id="nav-links">
+        <li><a href="../index.html#ashes">Ashes of Eden</a></li>
+        <li><a href="./">Devlog</a></li>
+        <li><a href="../index.html#opensource">Open Source</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../press/">Press</a></li>
+        <li>
+          <a class="btn btn--ember btn--nav" href="https://discord.gg/cvkW4R4UAB" target="_blank" rel="noopener">
+            Join the Playtest
+          </a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="top">
+    <article class="post">
+      <p class="post__eyebrow">Devlog 001 · Jul 6, 2026</p>
+      <h1>Settlements Take Shape</h1>
+      <p class="post__lede">
+        The planet knows how to grow a wilderness. This month was about
+        teaching it where to stop.
+      </p>
+
+      <figure class="post__cover">
+        <img src="../assets/devlog/001-settlements.jpg" alt="View from inside a settlement house toward the main gate" />
+        <figcaption>Inside a settlement home, looking to the gate — in-engine, pre-alpha</figcaption>
+      </figure>
+
+      <h2>The problem</h2>
+      <p>
+        The whole planet is procedurally populated. Trees, rocks, and ground
+        cover get scattered across the surface by a spawner that works off the
+        landscape itself. That is great for a wilderness and terrible for a
+        town. Left alone, the spawner has no idea a settlement exists. It will
+        happily put a tree through a kitchen and boulders in the middle of a
+        road.
+      </p>
+
+      <h2>Exclusion zones</h2>
+      <p>
+        The fix is mask textures on the landscape spawner. Each settlement
+        stamps out a zone where procedural spawning is suppressed, so the
+        wilderness grows right up to the edge of town and then stops. Inside
+        the mask, everything you see is placed on purpose: the homes, the
+        gate, the junk on the tables.
+      </p>
+      <p>
+        It sounds small. It is the difference between a planet that is only a
+        landscape and a planet that has places in it. The screenshots in this
+        post are the first interiors and streets built inside those zones.
+      </p>
+
+      <figure>
+        <img src="../assets/aoe-settlement-picnic.jpg" alt="Food laid out on a broken picnic table in a settlement" loading="lazy" />
+        <figcaption>Set dressing inside an exclusion zone</figcaption>
+      </figure>
+
+      <h2>The planet still does its thing</h2>
+      <p>
+        None of this pauses the rest of the world. You can stand at the
+        settlement gate, look past the fence line, and everything out there is
+        still the spawner's work. Walk far enough and the ground curves away.
+        Keep going up and the same terrain becomes the planet you saw from
+        orbit. One continuous world, no loading screens, no map edge.
+      </p>
+
+      <figure>
+        <img src="../assets/aoe-lightning.gif" alt="Animated capture of lightning strikes during a storm" loading="lazy" />
+        <figcaption>Weather does not care about your fence line — real-time capture</figcaption>
+      </figure>
+
+      <h2>The playtest is open</h2>
+      <p>
+        This is also the first report published alongside the playtest. If you
+        want to walk these settlements yourself, join the Discord and say so.
+        You get a free Steam key that redeems straight into your library, and
+        it stays good until early access or full launch, whichever comes
+        first.
+      </p>
+
+      <h2>What's next</h2>
+      <p>
+        More life inside the zones and more reasons to leave them. Reports
+        will keep landing here as systems come online.
+      </p>
+
+      <div class="post__outro">
+        <a class="btn btn--ember" href="https://discord.gg/cvkW4R4UAB" target="_blank" rel="noopener">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
+          Join the Playtest
+        </a>
+        <p class="cta-fineprint">
+          Free Steam key · redeems straight into your library · access through
+          early access or launch, whichever comes first.
+        </p>
+        <a class="post__back" href="./">← All progress reports</a>
+      </div>
+    </article>
+  </main>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <div class="footer__brand">
+        <img src="../assets/pmg-logo-white.png" alt="PMG mark" />
+        <span>Player Made Games</span>
+      </div>
+      <ul class="footer__links">
+        <li><a href="https://github.com/16Byte" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://discord.gg/cvkW4R4UAB" target="_blank" rel="noopener">Discord</a></li>
+        <li><a href="../press/">Press</a></li>
+        <li><a href="../index.html">Home</a></li>
+      </ul>
+      <p class="footer__legal">© <span id="year">2026</span> Player Made Games. In-engine captures from a pre-alpha build — everything is subject to change, and probably will.</p>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+/* ════════════════════════════════════════════════════════════════
+   PMG DEVLOG — POST MANIFEST
+   ─────────────────────────────────────────────────────────────────
+   Every devlog post is one plain HTML file in /devlog/ plus one
+   entry in this array. The homepage teaser strip and the archive
+   page at /devlog/ both render themselves from this list.
+
+   To publish a post:
+
+     1. Copy devlog/_template.html → devlog/YYYY-MM-slug.html
+     2. Write the post (fill every TODO marker in the template)
+     3. Copy the block between ▼▼▼ and ▲▲▲, paste it at the TOP
+        of the PMG_DEVLOG array (newest first), fill it in. Done.
+
+   Fields:
+     slug     filename without ".html" (must match the file in /devlog/)
+     title    shown on cards and should match the post's <h1>
+     date     ISO "YYYY-MM-DD" — used for sorting and display
+     summary  one or two sentences for the card
+     cover    16:9 image path relative to the site root
+              (put covers in assets/devlog/, ~200–600 KB jpg)
+     tags     optional chips, e.g. ["Worldgen", "Playtest"]
+
+   ▼▼▼ COPY THIS BLOCK ▼▼▼
+
+  {
+    slug: "YYYY-MM-your-post-slug",
+    title: "Post Title",
+    date: "YYYY-MM-DD",
+    summary: "One or two sentences that sell the post.",
+    cover: "assets/devlog/YYYY-MM-cover.jpg",
+    tags: [],
+  },
+
+   ▲▲▲ END OF BLOCK ▲▲▲
+   ════════════════════════════════════════════════════════════════ */
+
+const PMG_DEVLOG = [
+
+  {
+    slug: "2026-07-settlements-take-shape",
+    title: "Devlog 001 — Settlements Take Shape",
+    date: "2026-07-06",
+    summary:
+      "Teaching the planet where not to grow: exclusion zones keep the wilderness out of the settlements. Plus, the playtest is open.",
+    cover: "assets/devlog/001-settlements.jpg",
+    tags: ["Worldgen", "Settlements", "Playtest"],
+  },
+
+  // ── Paste new posts ABOVE this line, below the first bracket ──
+
+];

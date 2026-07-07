@@ -1,0 +1,25 @@
+ASHES OF EDEN — FACTSHEET
+Player Made Games · press kit assets
+
+Developer:      Player Made Games (independent solo studio, United States)
+Title:          Ashes of Eden
+Status:         In development — pre-alpha, playtest open
+Release:        TBD
+Platforms:      PC (Steam)
+Price:          TBD
+Engine:         Unity 6 / Vulkan
+Availability:   Private Steam app during pre-release.
+                Playtest keys via Discord; press keys on request.
+Press contact:  playermadegames.steamworks@gmail.com
+Web:            https://playermadegames.github.io/
+Press page:     https://playermadegames.github.io/press/
+Discord:        https://discord.gg/cvkW4R4UAB
+GitHub:         https://github.com/16Byte
+
+One-liner:
+A survival game on a fully spherical planet where karma is ecological
+consent, the world remembers everything you do, and the ending is computed
+from the world you leave behind.
+
+All screenshots are in-engine captures from a pre-alpha build (1920x1080).
+Assets may be used freely in coverage of Ashes of Eden or Player Made Games.
