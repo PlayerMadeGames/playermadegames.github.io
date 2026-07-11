@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Devlog 003 — Two Years to build a Character Controller — PMG Devlog</title>
+  <meta name="description" content="The player character finally moves, aims, and reloads the way it should. It took two years of scrapped attempts, one adapter script, and a camera that fought us the whole way." />
+  <meta name="theme-color" content="#0b0c0e" />
+
+  <link rel="canonical" href="https://playermadegames.github.io/devlog/2026-07-two-years-to-a-character.html" />
+  <meta property="og:title" content="Devlog 003 — Two Years to build a Character Controller" />
+  <meta property="og:description" content="The player character finally moves, aims, and reloads the way it should. It took two years of scrapped attempts, one adapter script, and a camera that fought us the whole way." />
+  <meta property="og:image" content="https://playermadegames.github.io/assets/devlog/003-character-controller.jpg" />
+  <meta property="og:url" content="https://playermadegames.github.io/devlog/2026-07-two-years-to-a-character.html" />
+  <meta property="og:type" content="article" />
+
+  <link rel="icon" type="image/png" href="../assets/favicon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+  <!-- ═══ NAV ═══ -->
+  <header class="nav">
+    <div class="wrap nav__inner">
+      <a class="nav__brand" href="../index.html" aria-label="Player Made Games — home">
+        <img src="../assets/pmg-logo-white.png" alt="PMG mark" />
+        <span class="nav__wordmark">Player Made Games</span>
+      </a>
+      <button class="nav__toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <ul class="nav__links" id="nav-links">
+        <li><a href="../index.html#ashes">Ashes of Eden</a></li>
+        <li><a href="./">Devlog</a></li>
+        <li><a href="../index.html#opensource">Open Source</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../press/">Press</a></li>
+        <li>
+          <a class="btn btn--ember btn--nav" href="https://discord.gg/cvkW4R4UAB" target="_blank" rel="noopener">
+            Join the Playtest
+          </a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="top">
+    <article class="post">
+      <p class="post__eyebrow">Devlog 003 · Jul 11, 2026</p>
+      <h1>Two Years to build a Character Controller</h1>
+      <p class="post__lede">
+        The player character finally moves, aims, reloads, and swaps weapons
+        the way it should. Getting here took about two years of scrapped
+        attempts, and the version that stuck came down to one adapter script
+        and a camera that fought us the whole way.
+      </p>
+
+      <figure class="post__cover">
+        <img src="../assets/devlog/003-character-controller.jpg" alt="The player character kneeling on a rocky overlook above a turquoise lagoon, rifle in hand" />
+        <figcaption>The character that finally works, surveying the ground it walks on — in-engine, pre-alpha</figcaption>
+      </figure>
+
+      <h2>Two years of throwing it away</h2>
+      <p>
+        This is not our first character controller. It is closer to the
+        fifth. For about two years there has been some version of a player
+        character in these projects, and every version eventually hit a wall.
+        Too coupled to one camera rig. Too dependent on flat ground. Fine on
+        a test plane, broken on a planet.
+      </p>
+      <p>
+        The version that finally stuck is the culmination of all of that.
+        Movement, animation, camera, and weapons each live in their own box,
+        and the boxes fit together cleanly enough that the same stack drops
+        into Ashes of Eden and into the planetary RPG engine underneath both
+        of our games without modification. That was the goal the whole time.
+        It just took two years of wrong answers to earn it.
+      </p>
+
+      <h2>The feel we were after</h2>
+      <p>
+        There was a reference point for all of this, and a counter-example.
+        We never wanted the character to feel like Fallout 4's, a heavy
+        thing you pilot from somewhere behind its shoulders. Movement that
+        winds up and winds down, animations that take the controls away to
+        remind you that you have a body. None of that reads as immersion to
+        us. It reads as the game constantly inhibiting you with features
+        that do not mean anything, and every one of them breaks immersion a
+        little more.
+      </p>
+      <p>
+        New Vegas is the opposite pole. That character is snappy. It is an
+        extension of the player, not a system standing between the player
+        and the world. You think it, the character does it. That is the
+        feel we are building toward, deliberately.
+      </p>
+      <p>
+        So the rule is simple, and it is written down with the rest of the
+        invariants. Unless something is a genuine gameplay feature that can
+        be tuned through experience, we do not inhibit the character's
+        mobility in any way. If moving ever feels like wading through maple
+        syrup, that is a bug, and it gets fixed like one.
+      </p>
+
+      <h2>The problem in one sentence</h2>
+      <p>
+        Our character is a physics object walking on a real sphere, and
+        almost nothing off the shelf expects that. Gravity points somewhere
+        different every step. The world shifts under your feet because
+        planet-scale coordinates demand it. The usual assumptions, flat
+        ground, world up, a character that stays near the origin, are all
+        false here.
+      </p>
+      <p>
+        For animation we brought in KINEMATION's FPS framework, which does
+        full-body first-person animation better than we ever would in-house.
+        But it ships expecting to drive the character itself, its own input,
+        its own movement, its own camera, all built on Unity's standard
+        character controller. Ours is none of those things. So the job was
+        never "install the asset." The job was a transplant.
+      </p>
+
+      <figure>
+        <img src="../assets/devlog/003-character-lowready.jpg" alt="The player character kneeling in tall grass among pine trees, holding a rifle at low ready" loading="lazy" />
+        <figcaption>Full-body animation on our physics character: kneeling at low ready — in-engine, pre-alpha</figcaption>
+      </figure>
+
+      <h2>One bridge, no leaks</h2>
+      <p>
+        The architecture that made it work is almost embarrassingly simple
+        to describe. One adapter script sits between our character controller
+        and the animation framework. Input and movement state flow in one
+        side, animation and weapon calls flow out the other. The controller
+        itself never references the animation framework at all. Not one line.
+      </p>
+      <p>
+        That single rule is what two years of failed versions taught us.
+        Every previous attempt died because systems knew too much about each
+        other, and replacing one meant surgery on all of them. This time the
+        physics controller stays self-contained, which is exactly why it can
+        serve both the game and the engine. Everything animation-related is
+        the adapter's problem, and the adapter is one file.
+      </p>
+
+      <h2>The camera was the hardest part</h2>
+      <p>
+        Nothing else came close. A first-person camera on a planet cannot
+        just ask "which way is up," and the framework's stock camera makes
+        assumptions about the object hierarchy that our setup breaks. First
+        the camera would pitch but refuse to yaw: it was reading its heading
+        from the wrong object entirely. Then, once it turned, aiming certain
+        rifles rolled the whole view sideways while the knife was somehow
+        fine.
+      </p>
+      <p>
+        That roll bug was the most instructive one. We were copying the
+        camera pose from a bone that the animation rig was also touching, so
+        every weapon's animation leaked into the view a little differently.
+        The fix was a rule, not a patch: exactly one script composes the
+        camera pose and pushes it to the one camera that renders. Nothing
+        else gets an opinion. The moment there was a single authority, a
+        whole family of bugs stopped existing.
+      </p>
+
+      <figure class="fig-capture">
+        <img src="../assets/devlog/003-bug-camera-roll.png" alt="First-person view tilted sideways while aiming a rifle in a checkerboard test scene" loading="lazy" />
+        <figcaption>The roll bug in action: aim a rifle, tilt the world — dev capture</figcaption>
+      </figure>
+
+      <figure>
+        <img src="../assets/devlog/003-character-aiming.jpg" alt="The player character standing in a forest clearing, aiming a suppressed rifle" loading="lazy" />
+        <figcaption>Aim-down-sights with no camera roll, on any weapon — in-engine, pre-alpha</figcaption>
+      </figure>
+
+      <h2>The bug parade</h2>
+      <p>
+        The rest of the integration was a string of bugs that each looked
+        insane and each had a boring explanation. Mouse look behaved like the
+        sensitivity was set to one thousand, because a hidden input scaling
+        step existed in the demo and not in our setup. Equipping exactly two
+        of the weapons lifted the entire character mesh out of its collider,
+        because those animation clips moved a node the others left alone.
+        Reloading played perfectly and then locked you out of firing forever,
+        because the unlock signal was being sent to a script we had
+        deliberately deleted.
+      </p>
+
+      <div class="fig-pair">
+        <figure class="fig-capture">
+          <img src="../assets/devlog/003-bug-collider-normal.png" alt="Editor view of the character mesh standing correctly inside its capsule collider" loading="lazy" />
+          <figcaption>How it should look: mesh inside the capsule — dev capture</figcaption>
+        </figure>
+        <figure class="fig-capture">
+          <img src="../assets/devlog/003-bug-collider-slipped.png" alt="Editor view of the character mesh floating entirely above its now-empty capsule collider" loading="lazy" />
+          <figcaption>One weapon swap later: the capsule is empty — dev capture</figcaption>
+        </figure>
+      </div>
+      <p>
+        And one rifle, just one, hurled itself into the air for the full
+        duration of its reload before gliding calmly back into the
+        character's hands. That turned out to be a broken animation clip in
+        the framework's own demo content. That weapon is benched until we
+        rebuild its data.
+      </p>
+
+      <figure class="fig-capture">
+        <img src="../assets/devlog/003-bug-fal-reload.png" alt="The rifle and its magazine flying through the air above the character mid-reload" loading="lazy" />
+        <figcaption>The reload in question. It does come back — dev capture</figcaption>
+      </figure>
+
+      <h2>Write it down while it hurts</h2>
+      <p>
+        Every one of those bugs is now documented in an internal post-mortem:
+        symptom, root cause, fix, and where to look when it happens again.
+        The invariants that keep the stack working are written down as a
+        list of rules we are not allowed to break, next to the code they
+        protect.
+      </p>
+      <p>
+        After two years on this problem, the honest lesson is that the final
+        version was never going to be the clever one. It was the one with
+        the fewest connections between its parts, written by people who had
+        already broken it every other way first.
+      </p>
+
+      <h2>What's next</h2>
+      <p>
+        The character stack is in and stable, so the work shifts back to the
+        world it walks on. More weapons come online as their animation data
+        gets rebuilt, and future reports will cover the systems this
+        character finally gets to interact with.
+      </p>
+
+      <div class="post__outro">
+        <a class="btn btn--ember" href="https://discord.gg/cvkW4R4UAB" target="_blank" rel="noopener">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
+          Join the Playtest
+        </a>
+        <p class="cta-fineprint">
+          Free Steam key · redeems straight into your library · access through
+          early access or launch, whichever comes first.
+        </p>
+        <a class="post__back" href="./">← All progress reports</a>
+      </div>
+    </article>
+  </main>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <div class="footer__brand">
+        <img src="../assets/pmg-logo-white.png" alt="PMG mark" />
+        <span>Player Made Games</span>
+      </div>
+      <ul class="footer__links">
+        <li><a href="https://github.com/16Byte" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://discord.gg/cvkW4R4UAB" target="_blank" rel="noopener">Discord</a></li>
+        <li><a href="../press/">Press</a></li>
+        <li><a href="../index.html">Home</a></li>
+      </ul>
+      <p class="footer__legal">© <span id="year">2026</span> Player Made Games. In-engine captures from a pre-alpha build — everything is subject to change, and probably will.</p>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

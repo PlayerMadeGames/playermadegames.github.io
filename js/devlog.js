@@ -38,6 +38,16 @@
 const PMG_DEVLOG = [
 
   {
+    slug: "2026-07-two-years-to-a-character",
+    title: "Devlog 003 — Two Years to a Character",
+    date: "2026-07-11",
+    summary:
+      "The player character finally moves, aims, and reloads the way it should. Two years of scrapped controllers, one adapter script, and a camera that fought us the whole way.",
+    cover: "assets/devlog/003-character-controller.jpg",
+    tags: ["Engineering", "Animation", "Character"],
+  },
+
+  {
     slug: "2026-07-not-a-morality-meter",
     title: "Devlog 002 — Not a Morality Meter",
     date: "2026-07-07",
