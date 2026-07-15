@@ -27,12 +27,27 @@ verification step. Global rules live in `CLAUDE.md` and always apply.
 The homepage strip and the archive page pick the post up automatically.
 Post body voice: plain, grounded, short paragraphs, no em dashes.
 
-## Recipe 2 — Add an open-source repo card
+## Recipe 2 — Add or modify an open-source repo card
+
+Cards render at page load from `PMG_REPOSITORIES` in `js/repos.js` (via the
+renderer in `js/main.js`) — `index.html` holds no card markup, so editing it
+does nothing. All card changes happen in `js/repos.js`.
+
+**Add a card:**
 
 1. Open `js/repos.js`, copy the block from the comment header, paste it at
    the end of the `PMG_REPOSITORIES` array, set the `github` URL.
 2. Optional: `name`, `description`, `tags` overrides (see file header).
-3. Verify: `node --check js/repos.js`.
+
+**Modify an existing card:**
+
+1. Find its entry by the `github` URL.
+2. Add / change / remove `name`, `description`, or `tags`. An override
+   **replaces** what GitHub reports; **deleting** a field reverts that card
+   to the live GitHub value. (`stars`, `language`, `license`, and
+   last-updated are always live — they have no override.)
+
+Verify either path with: `node --check js/repos.js`.
 
 ## Recipe 3 — Add or swap screenshots
 

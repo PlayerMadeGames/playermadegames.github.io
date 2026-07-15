@@ -30,20 +30,28 @@ const PMG_REPOSITORIES = [
   {
     github: "https://github.com/16Byte/Unity-Object-Pooling",
     name: "PMG Pooling",
-    description:
-      "Zero-fuss object pooling for Unity. Lease, return, forget. UPM-ready and MIT-licensed.",
     tags: ["Unity", "UPM", "MIT"],
   },
 
   // ── Paste new repositories below this line ────────────────────
+
+  {
+    github: "https://github.com/16Byte/ManagersT",
+    tags: ["Unity", "Singleton", "MIT"],
+  },
+
+  {
+    github: "https://github.com/16Byte/Unity-Utilities",
+    description:
+      "QOL scripting improvements for Unity. Ships with SceneEvents: a cleaner activeSceneChanged that hands you the scene name.",
+    tags: ["Unity", "MIT"],
+  },
+
   //
   // Examples waiting on the bench (uncomment when the repos go public):
   //
   // {
   //   github: "https://github.com/16Byte/SceneEvents",
-  // },
-  // {
-  //   github: "https://github.com/16Byte/ManagersT",
   // },
 
 ];

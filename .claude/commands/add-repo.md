@@ -1,14 +1,28 @@
 ---
-description: Add an open-source repository card to the site
+description: Add or modify an open-source repository card on the site
 ---
 
-Add this repository to the open-source section: $ARGUMENTS
+Add or change a repository card in the open-source section: $ARGUMENTS
 
-Follow COOKBOOK.md Recipe 2:
+Cards render dynamically from `PMG_REPOSITORIES` in `js/repos.js` via
+`js/main.js` — `index.html` has no card markup, so never edit it for this.
+
+Follow COOKBOOK.md Recipe 2.
+
+**Adding a repo:**
 
 1. Append an entry to `PMG_REPOSITORIES` in `js/repos.js` with the GitHub
    URL. Only add `name`/`description`/`tags` overrides if the user asked
    for custom copy — otherwise the GitHub API fills everything in.
-2. Verify with `node --check js/repos.js`.
-3. If the repo is private or doesn't exist yet, add it as a commented-out
+2. If the repo is private or doesn't exist yet, add it as a commented-out
    block next to the other benched examples instead, and say so.
+
+**Modifying an existing card:**
+
+1. Find the entry by its `github` URL in `PMG_REPOSITORIES`.
+2. Add, change, or remove `name` / `description` / `tags` fields. An
+   override **replaces** the live GitHub value; **removing** a field reverts
+   that card to the live GitHub data. (`stars`, `language`, `license`, and
+   last-updated always come from GitHub — there are no overrides for them.)
+
+Then verify with `node --check js/repos.js`.

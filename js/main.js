@@ -97,7 +97,7 @@
     }
     card.appendChild(top);
 
-    var desc = (api && api.description) || entry.description || "";
+    var desc = entry.description || (api && api.description) || "";
     if (desc) card.appendChild(el("p", "repo-card__desc", desc));
 
     var meta = el("div", "repo-card__meta");
