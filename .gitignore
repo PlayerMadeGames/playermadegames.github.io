@@ -1,0 +1,9 @@
+# ── Raw image sources — not committed ───────────────────────────────
+# The website ships only web-ready exports: flat, kebab-case files placed
+# directly in assets/ (jpg for photos/screenshots, png for crisp dev
+# captures). The untouched multi-MB originals are dropped into per-post
+# subfolders under assets/devlog/, or any _raw/ staging folder, purely as
+# source material to process from — the site never references them, so
+# keep them out of the repo. Force-add (git add -f) if one is ever needed.
+_raw/
+assets/devlog/*/

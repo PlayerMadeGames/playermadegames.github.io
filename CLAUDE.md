@@ -29,6 +29,14 @@ served from the repo root on `main`).
    `prefers-reduced-motion` handling in `js/main.js`.
 7. **Verify before finishing.** `node --check js/*.js` after JS edits, and
    confirm every path you referenced actually exists on disk.
+8. **Ship optimized image exports; never commit raw sources.** Web images
+   are flat, kebab-case files placed directly in `assets/` — `*.jpg` for
+   photos/screenshots (resize to ~1600px wide, ~200–600 KB), `*.png` for
+   crisp dev captures. The untouched multi-MB originals handed to you live
+   in per-post subfolders under `assets/devlog/` (or any `_raw/` folder);
+   these are gitignored source material. Process them into exports and
+   commit only the exports — never the originals, and never a `.png` of a
+   photograph (export those as `.jpg`).
 
 ## File map
 
@@ -43,9 +51,11 @@ js/repos.js                 open-source repo manifest        ← touch to add a 
 js/devlog.js                devlog post manifest             ← touch to publish a post
 js/main.js                  nav, reveals, lightbox, repo + devlog card renderers
 assets/                     images: aoe-*.jpg site captures, kebab-case names
-assets/devlog/              one 16:9 cover per post (~200–600 KB jpg)
+assets/devlog/              per-post web exports, flat files (16:9 jpg covers ~200–600 KB, png dev captures)
+assets/devlog/<subfolder>/  raw image drops — gitignored source material, never committed (see rule 8)
 assets/press/pmg-press-kit.zip  downloadable press bundle — rebuild when assets change
 assets/icons/               discord.svg / steam.svg source marks (simple-icons)
+.gitignore                  ignores raw image sources (_raw/, assets/devlog/*/ subfolders)
 COOKBOOK.md                 step-by-step recipes for every routine change
 ```
 
