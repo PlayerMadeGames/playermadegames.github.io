@@ -38,6 +38,16 @@
 const PMG_DEVLOG = [
 
   {
+    slug: "2026-07-first-look-at-toybox",
+    title: "Devlog 004 — First Look at Toybox",
+    date: "2026-07-28",
+    summary:
+      "Toybox is our runtime level editor, a full editor shell that lives inside the running game. We built it in a vacuum, then dropped it into the planetary RPG engine, and it just worked.",
+    cover: "assets/devlog/004-toybox-first-look.jpg",
+    tags: ["Engineering", "Tools", "Toybox"],
+  },
+
+  {
     slug: "2026-07-two-years-to-a-character",
     title: "Devlog 003 — Two Years to a Character",
     date: "2026-07-11",

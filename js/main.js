@@ -253,10 +253,32 @@
      Gallery lightbox
   ────────────────────────────────────────────── */
 
+  // Posts don't ship the lightbox dialog in markup — build it on demand so
+  // every post (and any future page with figures) gets zoomable images.
+  function buildLightbox() {
+    var box = document.createElement("div");
+    box.className = "lightbox";
+    box.id = "lightbox";
+    box.hidden = true;
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
+    box.setAttribute("aria-label", "Screenshot viewer");
+    box.innerHTML =
+      '<button class="lightbox__close" aria-label="Close">✕</button>' +
+      '<button class="lightbox__prev" aria-label="Previous screenshot">←</button>' +
+      '<img class="lightbox__img" src="" alt="" />' +
+      '<p class="lightbox__caption"></p>' +
+      '<button class="lightbox__next" aria-label="Next screenshot">→</button>';
+    document.body.appendChild(box);
+    return box;
+  }
+
   function initLightbox() {
-    var figures = Array.prototype.slice.call(document.querySelectorAll(".gallery figure"));
-    var box = document.getElementById("lightbox");
-    if (!figures.length || !box) return;
+    var figures = Array.prototype.slice.call(
+      document.querySelectorAll(".gallery figure, .post figure")
+    );
+    if (!figures.length) return;
+    var box = document.getElementById("lightbox") || buildLightbox();
 
     var img = box.querySelector(".lightbox__img");
     var cap = box.querySelector(".lightbox__caption");
@@ -290,9 +312,13 @@
       });
     });
 
+    var prev = box.querySelector(".lightbox__prev");
+    var next = box.querySelector(".lightbox__next");
+    if (figures.length < 2) { prev.hidden = true; next.hidden = true; }
+
     box.querySelector(".lightbox__close").addEventListener("click", close);
-    box.querySelector(".lightbox__prev").addEventListener("click", function () { show(current - 1); });
-    box.querySelector(".lightbox__next").addEventListener("click", function () { show(current + 1); });
+    prev.addEventListener("click", function () { show(current - 1); });
+    next.addEventListener("click", function () { show(current + 1); });
     box.addEventListener("click", function (e) { if (e.target === box) close(); });
     document.addEventListener("keydown", function (e) {
       if (box.hidden) return;

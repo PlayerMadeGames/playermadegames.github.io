@@ -761,8 +761,8 @@ a { color: inherit; }
 }
 .lightbox[hidden] { display: none; }
 .lightbox__img {
-  max-width: min(1200px, 94vw);
-  max-height: 78vh;
+  max-width: min(1600px, 96vw);
+  max-height: 86vh;
   object-fit: contain;
   border-radius: 4px;
 }
@@ -1179,4 +1179,31 @@ a { color: inherit; }
 .post .fig-pair figure { margin: 0; }
 @media (max-width: 800px) {
   .post .fig-pair { grid-template-columns: 1fr; }
+}
+/* .fig-seq lays a set of frames in a 2-up grid as a read-in-order sequence.
+   Each figure is individually zoomable, so the lightbox arrows walk it. */
+.post .fig-seq {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 1.8rem 0;
+}
+.post .fig-seq figure { margin: 0; }
+/* An odd final frame has no partner — let it span the full width. */
+.post .fig-seq figure:last-child:nth-child(odd) { grid-column: 1 / -1; }
+@media (max-width: 800px) {
+  .post .fig-seq { grid-template-columns: 1fr; }
+}
+
+/* ════════════════════════════════════════════
+   POST FIGURES — click to open in the lightbox
+   (JS binds .post figure; this is the affordance)
+════════════════════════════════════════════ */
+.post figure { cursor: zoom-in; }
+.post figure img { transition: opacity 0.15s ease; }
+.post figure:hover img,
+.post figure:focus-visible img { opacity: 0.9; }
+.post figure:focus-visible {
+  outline: 1px solid var(--bone-dim);
+  outline-offset: 3px;
 }

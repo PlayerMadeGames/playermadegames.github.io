@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Devlog 004 — First Look at Toybox — PMG Devlog</title>
+  <meta name="description" content="Toybox is our runtime level editor: a full editor shell that lives inside the game. We built it in a vacuum, then dropped it into the planetary RPG engine, and it just worked." />
+  <meta name="theme-color" content="#0b0c0e" />
+
+  <link rel="canonical" href="https://playermadegames.github.io/devlog/2026-07-first-look-at-toybox.html" />
+  <meta property="og:title" content="Devlog 004 — First Look at Toybox" />
+  <meta property="og:description" content="Toybox is our runtime level editor: a full editor shell that lives inside the game. We built it in a vacuum, then dropped it into the engine, and it just worked." />
+  <meta property="og:image" content="https://playermadegames.github.io/assets/devlog/004-toybox-first-look.jpg" />
+  <meta property="og:url" content="https://playermadegames.github.io/devlog/2026-07-first-look-at-toybox.html" />
+  <meta property="og:type" content="article" />
+
+  <link rel="icon" type="image/png" href="../assets/favicon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+  <!-- ═══ NAV ═══ -->
+  <header class="nav">
+    <div class="wrap nav__inner">
+      <a class="nav__brand" href="../index.html" aria-label="Player Made Games — home">
+        <img src="../assets/pmg-logo-white.png" alt="PMG mark" />
+        <span class="nav__wordmark">Player Made Games</span>
+      </a>
+      <button class="nav__toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <ul class="nav__links" id="nav-links">
+        <li><a href="../index.html#ashes">Ashes of Eden</a></li>
+        <li><a href="./">Devlog</a></li>
+        <li><a href="../index.html#opensource">Open Source</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../press/">Press</a></li>
+        <li>
+          <a class="btn btn--ember btn--nav" href="https://discord.gg/cvkW4R4UAB" target="_blank" rel="noopener">
+            Join the Playtest
+          </a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="top">
+    <article class="post">
+      <p class="post__eyebrow">Devlog 004 · Jul 28, 2026</p>
+      <h1>First Look at Toybox</h1>
+      <p class="post__lede">
+        Toybox is our runtime level editor: a full editor shell that lives
+        inside the running game. We built it on its own first, then dropped it
+        into the planetary RPG engine underneath both of our games, and it
+        just worked.
+      </p>
+
+      <figure class="post__cover">
+        <img src="../assets/devlog/004-toybox-first-look.jpg" alt="The Toybox runtime editor: a hierarchy on the left, an inspector on the right, and the player character standing in a grassy valley in the viewport" />
+        <figcaption>Toybox running live around the game: hierarchy, viewport, inspector, console — in-engine, pre-alpha</figcaption>
+      </figure>
+
+      <figure>
+        <img src="../assets/devlog/004-toybox-play-mode.jpg" alt="First-person view down the sights of a pistol, looking out over the same forested valley from the player character's eyes" loading="lazy" />
+        <figcaption>The same character, same session, seen from its own eyes — in-engine, pre-alpha</figcaption>
+      </figure>
+
+      <h2>What Toybox is</h2>
+      <p>
+        Toybox is an editor that runs inside the game instead of inside Unity.
+        Menu bar, dockable panels, a scene hierarchy, a property inspector, a
+        log console, a navigable viewport, click to select, move and rotate
+        and scale gizmos, undo. All of it running in a built player at a few
+        hundred frames a second.
+      </p>
+      <p>
+        The part that matters is that it is not a separate program. It is the
+        game, with an editor drawn on top of it. Everything you see behind the
+        panels is the real world, running, and everything you touch is a real
+        object in that world. There is no import step and no round trip back to
+        Unity. You fly the camera through the same scene the player walks
+        through.
+      </p>
+      <p>
+        It is also deliberately code first. There is no scene to maintain and
+        no interface to lay out by hand. You drop one component onto an empty
+        object, press Play, and the whole shell builds itself. That decision is
+        the reason the next part of this story was possible at all.
+      </p>
+
+      <h2>We built it in a vacuum</h2>
+      <p>
+        Toybox started life as its own project, disconnected from everything
+        else we are making. No planet, no player character, no game systems.
+        Just the editor, a grid, and some primitive objects to push around.
+      </p>
+      <p>
+        Building it isolated like that forced every part of it to stand on its
+        own. Selection is a single source of truth that the hierarchy, the
+        inspector, the gizmos, and the outline all read from, and none of them
+        own it. The viewport owns which camera is rendering and answers one
+        question for the rest of the app: does the interface have your input
+        right now, or does the world. Menu items and keyboard shortcuts come
+        from one shared table, so a menu entry and its hotkey can never drift
+        apart. Nothing reaches across those lines.
+      </p>
+      <p>
+        That is a slower way to build a tool. It is also the only way to build
+        a tool you intend to move.
+      </p>
+
+      <h2>Then it dropped into the engine</h2>
+      <p>
+        The real test was importing Toybox into our planetary RPG engine, the
+        one that sits underneath both games. This is a live project with a
+        streaming planet, a physics character, weather, and years of systems
+        that know nothing about any editor.
+      </p>
+      <p>
+        It worked insanely well. Better than we expected to be honest. Because
+        the shell builds itself from one component and reads the world through
+        those clean seams, there was very little to wire up. It opened onto the
+        actual planet, listed the actual objects, and let us select and move
+        them the same way it moved cubes in the empty test project. The vacuum
+        paid off exactly where we hoped it would.
+      </p>
+
+      <p>
+        Here is what that looks like in practice, from across the valley down
+        to a single wall. Grab a whole prefab settlement, set it on the ground,
+        then open it up and rearrange the pieces it is made of, all live on the
+        planet with no trip back to Unity.
+      </p>
+
+      <div class="fig-seq">
+        <figure>
+          <img src="../assets/devlog/004-toybox-worldasset-1.jpg" alt="A whole prefab settlement selected with an orange outline, floating above the terrain, seen from across the valley in Toybox" loading="lazy" />
+          <figcaption>1 · Grab a whole prefab settlement from across the valley — in-engine, pre-alpha</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/devlog/004-toybox-worldasset-2.jpg" alt="The same settlement moved lower, now dropped down close to the terrain surface" loading="lazy" />
+          <figcaption>2 · Drop it down onto the terrain — in-engine, pre-alpha</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/devlog/004-toybox-worldasset-3.jpg" alt="The hierarchy panel expanded to show the settlement's nested parts, with a single modular cabin selected and pulled out" loading="lazy" />
+          <figcaption>3 · Open the hierarchy, pull out a single cabin — in-engine, pre-alpha</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/devlog/004-toybox-worldasset-4.jpg" alt="A close view of the modular cabin being rotated and nudged into position on the grass with the move gizmo" loading="lazy" />
+          <figcaption>4 · Nudge and rotate it into place — in-engine, pre-alpha</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/devlog/004-toybox-worldasset-5.jpg" alt="The dark modular cabin settled in tall grass beside a pine tree" loading="lazy" />
+          <figcaption>5 · The cabin settled beside the treeline — in-engine, pre-alpha</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/devlog/004-toybox-worldasset-6.jpg" alt="A deep hierarchy of individual wall, fence, and tent pieces, with two wall sections multi-selected in the viewport" loading="lazy" />
+          <figcaption>6 · Every wall and fence is its own piece, multi-select and move — in-engine, pre-alpha</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/devlog/004-toybox-worldasset-7.jpg" alt="A single bastion wall section laid on the grass, selected with the move gizmo, being placed by hand" loading="lazy" />
+          <figcaption>7 · Laying a bastion wall section by hand — in-engine, pre-alpha</figcaption>
+        </figure>
+      </div>
+
+      <h2>The interface is RTGUI</h2>
+      <p>
+        The whole editor frame, every panel and window and menu, is built with
+        <a href="https://assetstore.unity.com/packages/tools/gui/rtgui-runtime-tool-gui-framework-381390" target="_blank" rel="noopener">RTGUI</a>,
+        a runtime immediate mode GUI framework. If you have used a tool that
+        feels like a real editor rather than a game menu, that IMGUI style is
+        what RTGUI gives us, at runtime, in a shipped build.
+      </p>
+      <p>
+        Immediate mode is the right fit for a tool like this. The panels
+        redraw from the current state of the world every frame, so there is no
+        separate interface state to keep in sync with the scene. What the world
+        is doing is what the panels show. The gizmos, the selection outline,
+        the grid, and undo come from Battlehub's runtime handles underneath.
+        Toybox references both and modifies neither, so both stay easy to
+        update.
+      </p>
+
+      <h2>Picking with no colliders</h2>
+      <p>
+        One detail we are quietly proud of. When you click to select something
+        in the viewport, Toybox does not raycast against physics colliders. It
+        traces the ray against the real mesh triangles, through a tree built
+        over the geometry, so clicking hits the actual visible surface.
+      </p>
+      <p>
+        The upside is that objects do not need colliders to be selectable. On a
+        planet full of trees, rocks, and scattered set dressing, that means you
+        can edit anything you can see, whether or not the game ever gave it a
+        collider. It is the kind of thing you only notice when it is missing,
+        and here it never is.
+      </p>
+
+      <p>
+        Because everything in the scene is fair game, so is the sky. Grab the
+        directional light, rotate it, and the whole day/night cycle swings with
+        it. You are not scrubbing a timeline in a menu, you are turning the
+        actual sun. Here is one rotation seen from orbit, carrying the planet
+        from noon to full dark.
+      </p>
+
+      <div class="fig-seq">
+        <figure>
+          <img src="../assets/devlog/004-toybox-daynight-1-day.jpg" alt="The planet from orbit fully lit in blue daylight, the rotate gizmo on the directional light" loading="lazy" />
+          <figcaption>1 · Noon: the sun high, the day side lit — in-engine, pre-alpha</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/devlog/004-toybox-daynight-2-evening.jpg" alt="The planet washed in warm amber as the directional light drops toward the horizon" loading="lazy" />
+          <figcaption>2 · Evening: the light swinging down, the world going gold — in-engine, pre-alpha</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/devlog/004-toybox-daynight-3-dusk.jpg" alt="The planet nearly dark with a thin band of orange light along its curved horizon" loading="lazy" />
+          <figcaption>3 · Dusk: the sun at the planet's edge, a thin line of fire — in-engine, pre-alpha</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/devlog/004-toybox-daynight-4-night.jpg" alt="The scene in full night, only stars and the reference grid visible, the light rotated below the horizon" loading="lazy" />
+          <figcaption>4 · Night: the sun below, only starlight left — in-engine, pre-alpha</figcaption>
+        </figure>
+      </div>
+
+      <p>
+        The gizmo you see wrapped around the light is the same rotate handle
+        you would use on any object. Same for anything else with a transform.
+      </p>
+
+      <figure>
+        <img src="../assets/devlog/004-toybox-monolith.jpg" alt="A tall thin slab scaled from a cube, floating against a starfield with a distant sun, selected with the rotate gizmo in Toybox" loading="lazy" />
+        <figcaption>A cube scaled and rotated into a monolith in open space. We were thinking of a certain film — in-engine, pre-alpha</figcaption>
+      </figure>
+
+      <h2>What is not there yet</h2>
+      <p>
+        This is a first look, not a finished tool. The bones are all in and
+        stable, but plenty is stubbed. File save and load, cut and copy and
+        paste, and duplicate are wired all the way through the command system
+        and report to the status bar, they just do not have their real bodies
+        yet. A prefab palette, saved panel layouts, and box select are on the
+        list. None of that is hard now, because the hard part, a self contained
+        editor that survives being moved into a real project, is done.
+      </p>
+
+      <h2>What's next</h2>
+      <p>
+        Now that Toybox lives inside the engine, the work is filling in those
+        stubbed commands and pointing the tool at real content, so building out
+        a world stops meaning a trip back to Unity and starts meaning a session
+        in the game itself. Future reports will show what that lets us make.
+      </p>
+
+      <div class="post__outro">
+        <a class="btn btn--ember" href="https://discord.gg/cvkW4R4UAB" target="_blank" rel="noopener">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
+          Join the Playtest
+        </a>
+        <p class="cta-fineprint">
+          Free Steam key · redeems straight into your library · access through
+          early access or launch, whichever comes first.
+        </p>
+        <a class="post__back" href="./">← All progress reports</a>
+      </div>
+    </article>
+  </main>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <div class="footer__brand">
+        <img src="../assets/pmg-logo-white.png" alt="PMG mark" />
+        <span>Player Made Games</span>
+      </div>
+      <ul class="footer__links">
+        <li><a href="https://github.com/16Byte" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://discord.gg/cvkW4R4UAB" target="_blank" rel="noopener">Discord</a></li>
+        <li><a href="../press/">Press</a></li>
+        <li><a href="../index.html">Home</a></li>
+      </ul>
+      <p class="footer__legal">© <span id="year">2026</span> Player Made Games. In-engine captures from a pre-alpha build — everything is subject to change, and probably will.</p>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
