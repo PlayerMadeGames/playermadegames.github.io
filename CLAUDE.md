@@ -20,10 +20,14 @@ served from the repo root on `main`).
    `press/`) reference shared files with `../`. The only absolute URLs are
    `og:*`/`canonical` metadata, which must start with
    `https://playermadegames.github.io/`.
-5. **Data lives in manifests, not markup.** Repo cards render from
-   `js/repos.js` (`PMG_REPOSITORIES`); devlog cards render from
+5. **Data lives in manifests, not markup.** Open-source repo cards render
+   from `js/repos.js` (`PMG_REPOSITORIES`); education tool cards from
+   `js/education.js` (`PMG_EDUCATION_TOOLS`); devlog cards from
    `js/devlog.js` (`PMG_DEVLOG`). Never rename these globals, and never
    hand-write cards into containers marked with a "renders from" comment.
+   A repo grid picks its manifest with `data-repos="<global name>"`; the
+   name is resolved in `manifestNamed()` in `js/main.js`, so a new
+   manifest file needs one line added there.
 6. **Keep the quality floor.** Preserve `noscript` fallbacks, `alt` text,
    `loading="lazy"` on below-the-fold images, and the
    `prefers-reduced-motion` handling in `js/main.js`.
@@ -41,13 +45,15 @@ served from the repo root on `main`).
 ## File map
 
 ```
-index.html                  homepage — hero, flagship, playtest, devlog strip, OSS, about, careers
+index.html                  homepage — hero, flagship, playtest, devlog strip, OSS, education strip, about, careers
+education/index.html        PMG Education branch (tool cards render from js/education.js)
 devlog/index.html           archive page (cards render from js/devlog.js)
 devlog/_template.html       copy this to start a post — fill every TODO marker
 devlog/YYYY-MM-slug.html    one file per published post
 press/index.html            press kit (factsheet, trailer, screenshots, logos)
 css/style.css               the entire design system — append new blocks at the end
 js/repos.js                 open-source repo manifest        ← touch to add a repo
+js/education.js             education tool manifest          ← touch to add a teaching tool
 js/devlog.js                devlog post manifest             ← touch to publish a post
 js/main.js                  nav, reveals, lightbox, repo + devlog card renderers
 assets/                     images: aoe-*.jpg site captures, kebab-case names
@@ -64,7 +70,7 @@ COOKBOOK.md                 step-by-step recipes for every routine change
 Recipes live in **COOKBOOK.md**. Read the matching recipe before editing:
 
 - Publish a devlog post → recipe 1 (or run the `/new-devlog` command)
-- Add an open-source repo card → recipe 2 (or `/add-repo`)
+- Add an open-source or education tool card → recipe 2 (or `/add-repo`)
 - Add or swap screenshots → recipe 3
 - Change the hero image → recipe 4
 - Swap the playtest CTA from Discord to Steam at launch → recipe 5
@@ -80,6 +86,12 @@ Recipes live in **COOKBOOK.md**. Read the matching recipe before editing:
   `store.steampowered.com` until recipe 5 is executed.
 - Press contact: `playermadegames.steamworks@gmail.com`
 - GitHub org for repos: `https://github.com/16Byte`
+- **PMG Education** (`education/`) is the teaching side of the studio:
+  open-source tools that lower the barrier to entry in computer science,
+  each scoped to the skill set one course is built around, and still
+  useful after the semester ends. First tool: `avr-asm-toolkit` (an
+  ATmega328P toolkit mirroring NMSU's CSCI 2230 / 4555; its default
+  branch is `arduino-cli`).
 
 ## Voice
 

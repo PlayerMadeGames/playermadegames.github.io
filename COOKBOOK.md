@@ -27,16 +27,23 @@ verification step. Global rules live in `CLAUDE.md` and always apply.
 The homepage strip and the archive page pick the post up automatically.
 Post body voice: plain, grounded, short paragraphs, no em dashes.
 
-## Recipe 2 — Add or modify an open-source repo card
+## Recipe 2 — Add or modify a repo card (open source or education)
 
-Cards render at page load from `PMG_REPOSITORIES` in `js/repos.js` (via the
-renderer in `js/main.js`) — `index.html` holds no card markup, so editing it
-does nothing. All card changes happen in `js/repos.js`.
+Cards render at page load through one renderer in `js/main.js`, fed by two
+manifests. Pick the one the tool belongs to:
+
+| Grid | Manifest | Global | Page |
+|---|---|---|---|
+| Open source (Unity / game side) | `js/repos.js` | `PMG_REPOSITORIES` | `index.html` |
+| Education | `js/education.js` | `PMG_EDUCATION_TOOLS` | `education/index.html` |
+
+Neither page holds card markup, so editing the HTML does nothing. A grid
+names its manifest with `data-repos="<global name>"`.
 
 **Add a card:**
 
-1. Open `js/repos.js`, copy the block from the comment header, paste it at
-   the end of the `PMG_REPOSITORIES` array, set the `github` URL.
+1. Open the manifest, copy the block from the comment header, paste it at
+   the end of the array, set the `github` URL.
 2. Optional: `name`, `description`, `tags` overrides (see file header).
 
 **Modify an existing card:**
@@ -47,7 +54,14 @@ does nothing. All card changes happen in `js/repos.js`.
    to the live GitHub value. (`stars`, `language`, `license`, and
    last-updated are always live — they have no override.)
 
-Verify either path with: `node --check js/repos.js`.
+Verify either path with `node --check` on the manifest you edited.
+
+**Add a whole new grid** (a third branch, say): create the manifest file,
+add one line for its global to `manifestNamed()` in `js/main.js` (the
+arrays are `const`, so they aren't reachable through `window[name]`), then
+give the grid `class="repo-grid" data-repos="<global name>"`. The card
+styles assume a paper background — put the grid inside a section that also
+carries `.oss`, the way `education/index.html` does.
 
 ## Recipe 3 — Add or swap screenshots
 
@@ -113,7 +127,9 @@ Run this only when the Steam page is public.
    `css/style.css`, using only `:root` tokens. Include a mobile breakpoint
    (existing sections break at 800–900px).
 4. Update the nav on **all** pages if a nav item is added (index, devlog
-   index, template, every post, press).
+   index, template, every post, press, education). Subpages use
+   `../index.html#anchor` for homepage anchors and `../<dir>/` for pages;
+   the current page's own link points at `./`.
 
 ---
 

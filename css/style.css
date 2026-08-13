@@ -187,7 +187,9 @@ a { color: inherit; }
   cursor: pointer;
 }
 
-@media (max-width: 800px) {
+/* Nav collapses at 900, not 800: six links plus the CTA stop fitting on one
+   row before the rest of the layout needs its mobile breakpoint. */
+@media (max-width: 900px) {
   .nav { background: rgba(11, 12, 14, 0.85); backdrop-filter: blur(14px); }
   .nav__toggle { display: block; }
   .nav__links {
@@ -1206,4 +1208,72 @@ a { color: inherit; }
 .post figure:focus-visible {
   outline: 1px solid var(--bone-dim);
   outline-offset: 3px;
+}
+
+/* ════════════════════════════════════════════
+   EDUCATION — homepage strip + /education/ page
+   The tool grid on /education/ carries `.oss` as well, so it reuses
+   the paper treatment and every .repo-card rule above; only the
+   pieces that differ live here. The three-up principle grids reuse
+   .features / .feature.
+════════════════════════════════════════════ */
+.edu-strip {
+  padding: clamp(4rem, 9vw, 7rem) 0;
+}
+.edu-strip__head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+}
+.edu-strip__all {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: var(--bone-dim);
+  text-decoration: none;
+  white-space: nowrap;
+  padding-bottom: 0.4rem;
+}
+.edu-strip__all:hover { color: var(--ember); }
+
+/* /education/ — lede + framing above the tool grid */
+.edu-why {
+  margin-top: 3.2rem;
+  padding-top: 2.6rem;
+  border-top: 1px solid var(--hairline);
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 1.6rem 4rem;
+  align-items: start;
+}
+.edu-why p { color: var(--bone-dim); }
+.edu-why .pullquote { color: var(--bone); }
+
+/* Closing band under the tool grid */
+.edu-cta {
+  padding: clamp(4rem, 9vw, 7rem) 0;
+}
+.edu-cta__actions {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+@media (max-width: 800px) {
+  .edu-strip__head { flex-direction: column; align-items: start; gap: 0.8rem; }
+  .edu-why { grid-template-columns: 1fr; }
+}
+
+/* Six nav links plus the CTA no longer fit at the old fixed 1.9rem gap —
+   let it breathe on wide screens and close up as it approaches the
+   900px hamburger breakpoint. Labels never break mid-phrase. */
+@media (min-width: 901px) {
+  .nav__links { gap: clamp(0.95rem, 1.9vw, 1.9rem); }
+  .nav__links a { white-space: nowrap; }
+  .nav__wordmark { white-space: nowrap; }
+}
+@media (min-width: 901px) and (max-width: 1040px) {
+  .nav__links a { font-size: 0.72rem; letter-spacing: 0.06em; }
 }

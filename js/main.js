@@ -6,8 +6,12 @@
   "use strict";
 
   /* ──────────────────────────────────────────────
-     Open-source repo cards
-     Reads PMG_REPOSITORIES from js/repos.js
+     Repo cards
+     Renders into any grid carrying data-repos="<manifest name>":
+     the homepage open-source grid reads PMG_REPOSITORIES
+     (js/repos.js), the /education/ grid reads PMG_EDUCATION_TOOLS
+     (js/education.js). A grid with no attribute defaults to
+     PMG_REPOSITORIES.
   ────────────────────────────────────────────── */
 
   var LANG_COLORS = {
@@ -138,11 +142,19 @@
     return s;
   }
 
-  function loadRepos() {
-    var grid = document.getElementById("repo-grid");
-    if (!grid || typeof PMG_REPOSITORIES === "undefined") return;
+  function manifestNamed(name) {
+    /* The manifest files declare their arrays with `const`, which is
+       script-scoped rather than a property of window — so a dynamic
+       window[name] lookup can't see them. Add a line here when you add a
+       manifest file. */
+    var known = {};
+    if (typeof PMG_REPOSITORIES !== "undefined") known.PMG_REPOSITORIES = PMG_REPOSITORIES;
+    if (typeof PMG_EDUCATION_TOOLS !== "undefined") known.PMG_EDUCATION_TOOLS = PMG_EDUCATION_TOOLS;
+    return known[name] || null;
+  }
 
-    var entries = PMG_REPOSITORIES.filter(function (e) { return e && e.github; });
+  function renderRepoGrid(grid, manifest) {
+    var entries = manifest.filter(function (e) { return e && e.github; });
     if (!entries.length) {
       grid.appendChild(el("p", "repo-grid__empty", "Repositories land here soon."));
       return;
@@ -166,6 +178,14 @@
       fetchRepo(parsed.owner, parsed.repo)
         .then(swap)
         .catch(function () { swap(null); }); // offline / rate-limited → fallback card
+    });
+  }
+
+  function loadRepos() {
+    var grids = document.querySelectorAll("[data-repos], #repo-grid");
+    Array.prototype.forEach.call(grids, function (grid) {
+      var manifest = manifestNamed(grid.getAttribute("data-repos") || "PMG_REPOSITORIES");
+      if (manifest) renderRepoGrid(grid, manifest);
     });
   }
 
